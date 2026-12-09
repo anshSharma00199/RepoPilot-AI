@@ -70,7 +70,7 @@ RepoPilot AI
 
 ## Key Features Implemented
 
-### Day 1: Foundation & Safe Repository Ingestion
+### Foundation & Safe Repository Ingestion
 1. **Security-First Repository Ingestion (`POST /api/v1/repositories/upload`)**:
    - Rejects `../` traversal, null bytes, Unix absolute paths (`/...`), Windows drive letters (`C:/...`), and UNC paths.
    - Enforces limits on entry count (10,000), total expanded size (200MB), single file size (25MB), and compression ratio (50:1).
@@ -86,7 +86,7 @@ RepoPilot AI
 4. **Test Infrastructure & Manifest Discovery**:
    - Detects `pytest`, `unittest`, `tox`, `requirements.txt`, and `pyproject.toml`.
 
-### Day 2: Real Baseline Test Execution & Evidence Capture
+### Real Baseline Test Execution & Evidence Capture
 1. **Dedicated Execution Worker & Sandbox**:
    - **Isolation Boundary:** Tests execute in dedicated Docker containers with non-root user (`1000:1000`), all Linux capabilities dropped (`--cap-drop=ALL`), privilege escalation blocked (`--security-opt=no-new-privileges`), and read-only root with temporary tmpfs.
    - **Zero Network Access During Tests:** Test execution runs with `--network=none` to prevent data exfiltration, reverse shells, or remote resource tampering.
@@ -107,7 +107,7 @@ RepoPilot AI
    - Expandable failure cards displaying highlighted tracebacks and assertion diffs.
    - Expandable log viewer (Stdout, Stderr, Setup Logs) with copy functionality.
 
-### Day 3: LLM Diagnosis & Safe Patch Proposals
+### LLM Diagnosis & Safe Patch Proposals
 1. **Core Evidence Pipeline**:
    - Requires actual baseline failure evidence (`tests_failed > 0` or `status="failed"`) before proposing a patch, preventing hallucinated fixes without reproducible failures.
    - Evidence-based source retrieval builds bounded context (up to 64k chars) from original failing assertions, traceback frames, 20-line source windows, AST import maps, and related module definitions.
@@ -132,7 +132,7 @@ RepoPilot AI
    - Impact and risk analysis with potential regression warnings and recommended tests.
    - Interactive Approve and Reject review controls with optional reviewer notes.
 
-### Day 4: Real Isolated Test Execution & Central Verdict Engine
+### Real Isolated Test Execution & Central Verdict Engine
 1. **Isolated Snapshot & Safe Patch Application (`patch_applier.py`)**:
    - **Canonical Storage Immutability:** Never applies patches directly to the original upload or baseline storage.
    - **Isolated Snapshot Creation:** Clones the original repository to an isolated, dedicated snapshot directory (`storage/snapshots/{snapshot_id}`).
@@ -166,7 +166,7 @@ RepoPilot AI
    - Approved patch diff viewer with highlighted changes.
    - One-click JSON Audit Report export for compliance and CI/CD integration.
 
-### Day 5: Integration, Correctness, Security Hardening & Complete Demonstration
+### Integration, Correctness, Security Hardening & Complete Demonstration
 1. **Repository Analysis Coverage Summary & Invariant (`audit_service.py`)**:
    - `GET /api/v1/repositories/{id}/analysis-audit` calculates complete repository analysis metrics: total files/dirs, inventoried files, content-analyzed files, AST successes/failures, test and config files, policy-excluded files, and format/size skipped files.
    - **Enforced Coverage Invariant:** Never reports 100% content analysis if any files were skipped, excluded by policy, or unsupported.
